@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abarrotes · Los Arcos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1c1c18;
+  --ink-2:    #585850;
+  --ink-3:    #a0a090;
+  --cream:    #faf8f3;
+  --cream-2:  #f3ede0;
+  /* primary: warm orange-red */
+  --primary:     #c94a1a;
+  --primary-lt:  #fdeee7;
+  --primary-mid: #f0b89a;
+  /* secondary: sage */
+  --sage:     #3d6b4f;
+  --sage-lt:  #dff0e6;
+  --sage-mid: #b2d4be;
+  /* accents */
+  --terra:    #c94a1a;
+  --terra-lt: #fdeee7;
+  --saffron:  #d4920a;
+  --saff-lt:  #fdf3d8;
+  --plum:     #6b3d6b;
+  --plum-lt:  #f0e5f0;
+  --sky:      #2a6080;
+  --sky-lt:   #ddeef7;
+  --line:     #e6dfd0;
+  --r:        14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; font-weight: 300; }
+
+/* ─── NAV ─────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,248,243,.94); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  height: 62px; display: flex; align-items: center; padding: 0 40px; gap: 20px;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; letter-spacing: .02em;
+  color: var(--ink); white-space: nowrap; flex-shrink: 0;
+}
+.logo em { font-style: italic; color: var(--primary); }
+.nav-search {
+  flex: 1; max-width: 360px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--cream-2); border: 1px solid var(--line);
+  border-radius: 40px; padding: 7px 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.nav-search:focus-within {
+  border-color: var(--primary-mid); box-shadow: 0 0 0 3px var(--primary-lt);
+  background: #fff;
+}
+.nav-search svg { flex-shrink: 0; color: var(--ink-3); width: 15px; height: 15px; }
+.nav-search input {
+  border: none; background: transparent; outline: none;
+  font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+  color: var(--ink); width: 100%; letter-spacing: .03em;
+}
+.nav-search input::placeholder { color: var(--ink-3); }
+.nav-right { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: none; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2); transition: background .2s; position: relative;
+}
+.nav-btn:hover { background: var(--cream-2); }
+.nav-btn svg { width: 18px; height: 18px; }
+.cart-count {
+  position: absolute; top: 3px; right: 3px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--terra); color: white; font-size: 9px; font-weight: 500;
+  display: none; align-items: center; justify-content: center;
+  border: 2px solid var(--cream);
+}
+
+/* ─── HERO ────────────────────────────── */
+.hero {
+  margin: 24px 40px 0;
+  border-radius: var(--r);
+  /* warm food-market photo via Unsplash */
+  background:
+    linear-gradient(105deg, rgba(20,14,8,.72) 0%, rgba(20,14,8,.45) 48%, rgba(20,14,8,.10) 100%),
+    url('https://images.unsplash.com/photo-1543168256-418811576931?w=1400&q=80&fit=crop') center/cover no-repeat;
+  border: 1px solid rgba(0,0,0,.12);
+  padding: 56px 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  overflow: hidden; position: relative; min-height: 300px;
+}
+.hero-kicker {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,220,180,.85); margin-bottom: 14px; font-weight: 500;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 50px; line-height: 1.08; font-weight: 300;
+  color: #fff; margin-bottom: 14px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.hero-title em { font-style: italic; color: #ffcfa0; }
+.hero-sub {
+  font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.75;
+  margin-bottom: 30px; max-width: 340px;
+}
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 40px; font-family: 'Jost', sans-serif;
+  font-size: 11px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; cursor: pointer;
+  padding: 10px 22px; transition: all .2s; border: 1.5px solid transparent;
+}
+.btn-sage  { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 2px 10px rgba(201,74,26,.4); }
+.btn-sage:hover { background: #a83814; box-shadow: 0 4px 16px rgba(201,74,26,.5); transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,.15); color: rgba(255,255,255,.9); border-color: rgba(255,255,255,.35); backdrop-filter: blur(4px); }
+.btn-ghost:hover { background: rgba(255,255,255,.25); border-color: rgba(255,255,255,.6); color: white; }
+.hero-deco {
+  font-size: 100px; flex-shrink: 0; user-select: none;
+  animation: drift 5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 28px rgba(0,0,0,.3));
+}
+@keyframes drift { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+
+/* ─── TICKER ──────────────────────────── */
+.ticker {
+  margin: 18px 40px;
+  border-radius: var(--r);
+  background: var(--primary); overflow: hidden;
+  display: flex; align-items: center; height: 46px;
+}
+.ticker-label {
+  flex-shrink: 0; padding: 0 20px;
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.9); font-weight: 500;
+  border-right: 1px solid rgba(255,255,255,.2);
+  height: 100%; display: flex; align-items: center;
+  background: rgba(0,0,0,.10);
+}
+.ticker-track { display: flex; align-items: center; overflow: hidden; flex: 1; }
+.ticker-inner { display: flex; white-space: nowrap; animation: scroll 30s linear infinite; }
+.ticker-inner:hover { animation-play-state: paused; }
+@keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { padding: 0 26px; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.9); display: flex; align-items: center; gap: 8px; }
+.ticker-price { background: rgba(255,255,255,.2); border-radius: 20px; padding: 2px 9px; font-weight: 500; color: white; font-size: 11px; }
+.ticker-sep { width: 1px; height: 14px; background: rgba(255,255,255,.25); }
+
+/* ─── FILTERS ─────────────────────────── */
+.filters {
+  display: flex; gap: 6px;
+  padding: 4px 40px 0; overflow-x: auto; scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex-shrink: 0; padding: 7px 18px; border-radius: 40px;
+  border: 1.5px solid var(--line); background: white;
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 400;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ink-3); cursor: pointer; transition: all .2s;
+}
+.filter:hover { border-color: var(--sage-mid); color: var(--sage); background: var(--sage-lt); }
+.filter.on { background: var(--sage); color: white; border-color: var(--sage); }
+
+/* ─── SECTION ─────────────────────────── */
+.section { padding: 28px 40px; }
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; }
+.sec-count { font-size: 11px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ─── PRODUCT GRID ────────────────────── */
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: white; border-radius: var(--r);
+  border: 1px solid var(--line); overflow: hidden;
+  transition: transform .2s, box-shadow .2s; cursor: default;
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,.08); }
+.card-top {
+  padding: 28px 22px 16px; display: flex; align-items: flex-start;
+  justify-content: space-between; position: relative;
+}
+.card-img {
+  width: 100%; aspect-ratio: 1; object-fit: contain;
+  padding: 12px; display: block;
+}
+.card-img-placeholder {
+  width: 100%; aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--ink-3); font-size: 10px; letter-spacing: .06em;
+  text-transform: uppercase; gap: 6px;
+}
+.card-img-placeholder svg { opacity: .25; width: 28px; height: 28px; }
+.tag {
+  font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 500; padding: 4px 9px; border-radius: 20px;
+}
+.tag-oferta { background: var(--terra-lt); color: var(--terra); }
+.tag-nuevo  { background: var(--sage-lt);  color: var(--sage); }
+.card-body { padding: 0 22px 20px; flex: 1; display: flex; flex-direction: column; }
+.card-cat  { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-top: 8px; margin-bottom: 4px }
+.card-name { font-size: 14px; font-weight: 300; line-height: 1.4; color: var(--ink); margin-bottom: 2px; }
+.card-unit { font-size: 11px; color: var(--ink-3); margin-bottom: 16px; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.price-wrap { display: flex; align-items: baseline; gap: 6px; }
+.price     { font-size: 18px; font-weight: 400; color: var(--ink); }
+.price-old { font-size: 11px; color: var(--ink-3); text-decoration: line-through; }
+.add-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid var(--primary-mid); background: var(--primary-lt); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); transition: all .18s;
+}
+.add-btn:hover { background: var(--primary); color: white; border-color: var(--primary); transform: scale(1.08); }
+.add-btn svg { width: 14px; height: 14px; }
+.qty-ctrl { display: flex; align-items: center; gap: 6px; }
+.qty-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--line); background: transparent; cursor: pointer;
+  font-size: 16px; font-weight: 300; display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2); transition: all .18s; line-height: 1;
+}
+.qty-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.qty-num { font-size: 13px; font-weight: 500; min-width: 16px; text-align: center; color: var(--primary); }
+
+/* colored image card tops by category */
+/*.bg-abarrotes { background: linear-gradient(135deg, var(--saff-lt) 0%, #fffef0 100%); }*/
+/* .bg-cremeria { background: linear-gradient(135deg, var(--saff-lt) 0%, #f2ddf5 100%); } */
+/*.bg-bebidas   { background: linear-gradient(135deg, var(--sky-lt) 0%, #e8f4fc 100%); }*/
+/* .bg-botanas   { background: linear-gradient(135deg, var(--terra-lt) 0%, #fff5f0 100%); } */
+
+/* card-body background by category — applied via inline style in JS */
+/* Default colors per category (used when product has no bgColor) */
+
+/* ─── BREADCRUMB ──────────────────────── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--ink-3); margin-bottom: 20px;
+  letter-spacing: .04em;
+}
+.breadcrumb span { cursor: pointer; transition: color .15s; }
+.breadcrumb span:hover { color: var(--primary); }
+.breadcrumb .sep { color: var(--line); }
+.breadcrumb .current { color: var(--ink-2); cursor: default; font-weight: 400; }
+
+/* ─── BRAND GRID ──────────────────────── */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+.brand-card {
+  border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--line); background: white;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+  display: flex; flex-direction: column;
+}
+.brand-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,.09); }
+.brand-banner {
+  width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block;
+}
+.brand-banner-placeholder {
+  width: 100%; aspect-ratio: 16/7;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase;
+  background: var(--cream-2); gap: 6px;
+}
+.brand-banner-placeholder svg { opacity: .25; width: 22px; height: 22px; }
+.brand-foot {
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+}
+.brand-name { font-size: 13px; font-weight: 400; color: var(--ink); }
+.brand-count { font-size: 10px; color: var(--ink-3); letter-spacing: .06em; }
+.brand-arrow {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--primary-lt); border: 1px solid var(--primary-mid);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--primary);
+}
+.brand-arrow svg { width: 12px; height: 12px; }
+
+/* ─── INFO STRIP ──────────────────────── */
+.strip {
+  margin: 0 40px 28px;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+}
+.strip-card {
+  border-radius: var(--r); padding: 20px 18px;
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 1px solid transparent;
+}
+.s1 { background: var(--plum-lt); border-color: #9ae89e; }
+.s3 { background: var(--terra-lt); border-color: #9ad6e8; }
+.strip-icon    { font-size: 22px; flex-shrink: 0; }
+.strip-card h4 { font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+.strip-card p  { font-size: 11px; color: var(--ink-2); line-height: 1.5; font-weight: 300; }
+
+/* ─── BANNER ──────────────────────────── */
+.banner {
+  margin: 0 40px 28px;
+  border-radius: var(--r);
+  background: linear-gradient(130deg, var(--primary) 0%, #10a84a 100%);
+  padding: 36px 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  color: white; position: relative; overflow: hidden;
+}
+.banner::after {
+  /* content: '📱'; */
+  position: absolute; right: 120px; font-size: 80px;
+  opacity: .08; pointer-events: none;
+}
+.banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; margin-bottom: 6px; }
+.banner p  { font-size: 12px; opacity: .75; font-weight: 300; line-height: 1.6; }
+.btn-white {
+  flex-shrink: 0; background: white; color: var(--primary);
+  border: none; border-radius: 40px; padding: 11px 24px;
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  transition: opacity .2s, transform .15s;
+}
+.btn-white:hover { opacity: .92; transform: translateY(-1px); }
+
+/* ─── HORARIO ─────────────────────────── */
+.horario {
+  margin: 0 40px 32px;
+  border-radius: var(--r); border: 1px solid var(--line);
+  background: white; padding: 22px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.h-left { display: flex; align-items: center; gap: 14px; }
+.h-dot { width: 9px; height: 9px; border-radius: 50%; background: #52a846; box-shadow: 0 0 0 4px rgba(82,168,70,.15); }
+.h-title { font-size: 14px; font-weight: 400; }
+.h-sub   { font-size: 11px; color: var(--ink-3); font-weight: 300; margin-top: 1px; }
+.days { display: flex; gap: 5px; flex-wrap: wrap; }
+.day {
+  font-size: 10px; letter-spacing: .07em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 20px; font-weight: 400;
+  border: 1.5px solid var(--sage-mid); color: var(--sage); background: var(--sage-lt);
+}
+
+/* ─── FOOTER ──────────────────────────── */
+footer {
+  border-top: 1px solid var(--line); padding: 20px 40px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 11px; color: var(--ink-3); font-weight: 300; letter-spacing: .04em;
+  background: white;
+}
+.ft-links { display: flex; gap: 20px; }
+.ft-links a { color: var(--ink-3); text-decoration: none; transition: color .15s; }
+.ft-links a:hover { color: var(--primary); }
+
+/* ─── CART ────────────────────────────── */
+.scrim { position: fixed; inset: 0; background: rgba(28,28,24,.25); z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.scrim.on { opacity: 1; pointer-events: all; }
+.cart-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 380px;
+  background: rgba(250, 248, 243, 0.35); z-index: 201;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px); /* Safari */
+  transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column; border-left: 1px solid var(--line);
+}
+.cart-panel.on { transform: translateX(0); }
+.cp-head { padding: 20px 28px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.cp-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
+.cp-items { flex: 1; overflow-y: auto; padding: 8px 28px; }
+.ci { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ci-emoji { font-size: 28px; width: 44px; text-align: center; flex-shrink: 0; }
+.ci-name  { font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+.ci-meta  { font-size: 11px; color: var(--ink-3); font-weight: 300; }
+.ci-price { font-size: 13px; font-weight: 500; margin-top: 3px; color: var(--sage); }
+.ci-del { color: var(--ink-3); cursor: pointer; flex-shrink: 0; transition: color .15s; }
+.ci-del:hover { color: var(--terra); }
+.ci-del svg { width: 16px; height: 16px; }
+.cp-foot { padding: 20px 28px; border-top: 1px solid var(--line); }
+.cp-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); font-weight: 300; margin-bottom: 6px; }
+.cp-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 400; padding-top: 10px; border-top: 1px solid var(--line); margin: 4px 0 18px; }
+.btn-checkout {
+  width: 100%; padding: 13px; background: var(--primary); color: white;
+  border: none; border-radius: 40px; font-family: 'Jost', sans-serif;
+  font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; transition: opacity .2s;
+}
+.btn-checkout:hover { opacity: .86; }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; color: var(--ink-3); padding-bottom: 60px; }
+.empty svg { opacity: .2; width: 42px; height: 42px; }
+.empty p { font-size: 13px; font-weight: 300; }
+
+/* ─── TOAST ───────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(70px);
+  background: var(--ink); color: var(--cream);
+  padding: 10px 20px; border-radius: 40px;
+  font-size: 12px; font-weight: 300; letter-spacing: .04em;
+  z-index: 400; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: transform .38s cubic-bezier(.4,0,.2,1);
+  pointer-events: none; white-space: nowrap;
+}
+.toast.on { transform: translateX(-50%) translateY(0); }
+
+/* ─── RESPONSIVE ──────────────────────── */
+@media(max-width:720px){
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  nav, .section, .filters { padding-left: 16px; padding-right: 16px; }
+  
+  /* Compact hero on mobile — inspired by reference image */
+  .hero {
+    margin: 10px 16px 0;
+    padding: 28px 24px 28px;
+    min-height: unset;
+    background:
+      linear-gradient(105deg, rgba(20,14,8,.78) 0%, rgba(20,14,8,.52) 55%, rgba(20,14,8,.18) 100%),
+      url('https://images.unsplash.com/photo-1543168256-418811576931?w=900&q=75&fit=crop') center/cover no-repeat;
+    flex-direction: column; align-items: flex-start; gap: 0;
+  }
+  .hero-deco  { display: none; }
+  .hero-kicker { margin-bottom: 8px; }
+  .hero-title { font-size: 28px; margin-bottom: 8px; }
+  .hero-sub   { font-size: 12px; margin-bottom: 20px; max-width: 100%; }
+  .hero-ctas  { gap: 8px; }
+  .btn        { padding: 9px 18px; font-size: 10px; }
+
+  .ticker, .strip, .banner, .horario { margin-left: 16px; margin-right: 16px; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .banner { flex-direction: column; align-items: flex-start; }
+  .cart-panel { width: 80%; }
+  footer { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Abarrotes <em>Los Arcos</em></div>
+  <div class="nav-search">
+    <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Buscar producto…" id="q">
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showToast('Escríbenos al 55 1234 5678 📱')">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button class="nav-btn" id="cart-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <p class="hero-kicker">Abarrotes · Chimalhuacán · MEX</p>
+    <h1 class="hero-title">Tu tienda de<br><em>siempre</em></h1>
+    <p class="hero-sub">Productos frescos, precios de barrio y el trato de toda la vida. Sin salir de la colonia.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-sage" onclick="document.querySelector('.filters').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
+      <button class="btn btn-ghost" onclick="showToast('📍 Av. del Valle 234, entre Insurgentes y Xola')">¿Cómo llegar?</button>
+    </div>
+  </div>
+  <div class="hero-deco">🛒</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">🔥 Hoy</div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter on"  onclick="setFilter(this,'todo')">Todo</button>
+  <button class="filter" onclick="setFilter(this,'abarrotes')">Abarrotes</button>
+  <button class="filter" onclick="setFilter(this,'cremeria')">Cremería</button>
+  <button class="filter" onclick="setFilter(this,'bebidas')">Bebidas</button>
+  <button class="filter" onclick="setFilter(this,'botanas')">Botanas</button>
+  <button class="filter" onclick="setFilter(this,'alcohol')">Bebidas 🍺</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section">
+  <div id="breadcrumb" class="breadcrumb"></div>
+  <div class="sec-head">
+    <h2 class="sec-title" id="sec-title">Lo más pedido</h2>
+    <span class="sec-count" id="sec-count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="strip">
+  <div class="strip-card s1">
+    <span class="strip-icon">🚴</span>
+    <div><h4>Envío gratis</h4><p>En pedidos mayores a $200 en la colonia.</p></div>
+  </div>
+  <div class="strip-card s3">
+    <span class="strip-icon">💳</span>
+    <div><h4>Varios pagos</h4><p>Efectivo, tarjeta o transferencia SPEI.</p></div>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div>
+    <h3>Pide por WhatsApp,<br>llega en una hora</h3>
+    <p>Mándanos tu lista y te lo llevamos a la puerta sin costo adicional.</p>
+  </div>
+  <button class="btn-white" onclick="showToast('Abriendo WhatsApp… 📱')">Escribir ahora</button>
+</div>
+
+<!-- HORARIO -->
+<div class="horario">
+  <div class="h-left">
+    <div class="h-dot"></div>
+    <div>
+      <div class="h-title">Abierto ahora</div>
+      <div class="h-sub">Lun – Sáb &nbsp;7:00 am – 10:00 pm &nbsp;·&nbsp; Dom &nbsp;8:00 am – 9:00 pm</div>
+    </div>
+  </div>
+  <div class="days">
+    <span class="day">Lun</span><span class="day">Mar</span><span class="day">Mié</span>
+    <span class="day">Jue</span><span class="day">Vie</span><span class="day">Sáb</span><span class="day">Dom</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Abarrotes · Los Arcos · Chimalhuacán MX</span>
+  <nav class="ft-links">
+    <a href="#">Inicio</a><a href="#">Contacto</a><a href="#">Privacidad</a>
+  </nav>
+</footer>
+
+<!-- SCRIM + CART PANEL -->
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cp-head">
+    <h2>Tu canasta</h2>
+    <button class="nav-btn" onclick="closeCart()">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cp-items" id="cp-items"></div>
+  <div class="cp-foot" id="cp-foot" style="display:none">
+    <div class="cp-row"><span>Subtotal</span><span id="cp-sub"></span></div>
+    <div class="cp-row"><span>Envío</span><span id="cp-ship"></span></div>
+    <div class="cp-total"><span>Total</span><span id="cp-total"></span></div>
+    <button class="btn-checkout">Confirmar pedido por WhatsApp</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CATÁLOGO  —  Edita este objeto para personalizar la tienda
+   ═══════════════════════════════════════════════════════════════
+
+   Estructura:
+   CATALOG = {
+     "id_categoria": {
+       label : "Nombre visible",
+       brands: [
+         {
+           id    : "id_marca",          // único, sin espacios
+           name  : "Nombre de marca",
+           banner: "ruta/imagen.jpg",   // imagen del mini-banner (16:7)
+                                        // → déjalo "" para mostrar placeholder
+           products: [
+             {
+               id   : 101,             // número único global
+               name : "Nombre",
+               img  : "ruta/prod.jpg", // imagen del producto → "" = placeholder
+               price: 25.50,
+               old  : 30,             // precio tachado, null si no aplica
+               unit : "pieza",
+               tag  : "oferta"        // "oferta" | "nuevo" | null
+             }
+           ]
+         }
+       ]
+     }
+   }
+   ═══════════════════════════════════════════════════════════════ */
+
+const CATALOG = {
+  abarrotes: {
+    label: "Abarrotes",
+    brands: [
+      {
+        id: "semigranel", name: "Semillas y A Granel", banner: "resources/images/sections/abarrotes/semillas_y_a_granel/banner/semillas_y_a_granel_banner.jpg",
+        products: [
+          { id:101, name:"Huevo ½ kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/huevo_500gr_producto.png", price:25,   old:null, unit:"bolsa",   tag:null },
+          { id:102, name:"Huevo 1 kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/huevo_1kg_producto.jpg", price:25,   old:null, unit:"bolsa",   tag:null },
+          { id:103, name:"Azúcar ½ kg",   img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/azucar_500gr_producto.jpg", price:14,   old:null, unit:"bolsa",   tag:null},
+          { id:104, name:"Azúcar 1 kg",   img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/azucar_1kg_producto.jpg", price:22,   old:null, unit:"bolsa",   tag:null},
+          { id:105, name:"Frijol ½ kg",   img:"", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
+          { id:106, name:"Frijol 1 kg",   img:"", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
+          { id:107, name:"Arroz ½ kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/arroz_500g_producto.png", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
+          { id:108, name:"Arroz 1 kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/arroz_1kg_producto.png", price:25,   old:null, unit:"bolsa",   tag:"nuevo" }
+        ]
+      },
+      {
+        id: "limpiadores", name: "Cloro, Limpiadores y Jabones", banner: "resources/images/sections/abarrotes/cloro_limpiadores_jabones/banner/cloro_limpiadores_jabones.png",
+        products: [
+          { id:107, name:"Patitos 1 L",    img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/patitos_1l_producto.jpg", price:28,   old:null,unit:"bolsa",   tag:null },
+          { id:108, name:"Fabuloso 900ml", img:"", price:28,   old:null,unit:"bolsa",   tag:null },
+          { id:109, name:"Roma ½ kg",      img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/roma_500gr_producto.jpg", price:28,   old:null,unit:"bolsa",   tag:null },
+          { id:110, name:"Roma 1 kg",      img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/roma_1kg_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
+          { id:111, name:"Ariel 1 kg",     img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/ariel_1kg_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
+          { id:112, name:"Ariel ½ kg",     img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/ariel_500gr_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
+        ]
+      },
+      {
+        id: "costeña", name: "La Costeña", banner: "resources/images/sections/abarrotes/costeña/banner/costeña_banner.jpg",
+        products: [
+          { id:113, name:"Frijoles Bayos ½ kg",    img:"", price:14,   old:null, unit:"bolsa",   tag:null},
+        ]
+      },
+      {
+        id: "clemente", name: "Clemente Jacques", banner: "resources/images/sections/abarrotes/clemente/banner/clemente_banner.jpg",
+        products: [
+          { id:121, name:"pendi",     img:"", price:22,   old:26,  unit:"lata",    tag:"oferta" },
+          { id:122, name:"Atún en aceite 175 g",   img:"", price:22,   old:null,unit:"lata",    tag:null },
+          { id:123, name:"Chiles jalapeños 220 g", img:"", price:18,   old:null,unit:"lata",    tag:null }
+        ]
+      },
+      {
+        id: "lamoderna", name: "La Moderna", banner: "resources/images/sections/abarrotes/moderna/banner/moderna_banner.jpg",
+        products: [
+          { id:136, name:"Sopa de codito 200 g",   img:"", price:14,   old:null,unit:"pieza",   tag:null },
+          { id:137, name:"Sopa de fideo 200 g",    img:"", price:13,   old:null,unit:"pieza",   tag:null },
+          { id:138, name:"Arroz Extra 1 kg",       img:"", price:28,   old:null,unit:"bolsa",   tag:"nuevo" }
+        ]
+      }
+    ]
+  },
+  cremeria: {
+    label: "Cremería",
+    brands: [
+      {
+        id: "alpura", name: "Alpura", banner: "resources/images/sections/cremería/alpura/banner/alpura_banner.jpg",
+        products: [
+          { id:201, name:"Leche Alpura entera 1L",  img:"resources/images/sections/cremería/alpura/productos/leche_alpura_1l_producto.jpg",    price:20,   old:22,  unit:"pieza",   tag:null },
+          { id:202, name:"Crema Alpura 450ml",      img:"resources/images/sections/cremería/alpura/productos/crema_alpura_450ml_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null },
+          { id:203, name:"Crema Alpura 200ml",      img:"resources/images/sections/cremería/alpura/productos/crema_alpura_200ml_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null }
+        ]
+      },
+      {
+        id: "lala", name: "Lala", banner: "resources/images/sections/cremería/lala/banner/lala_banner.jpg",
+        products: [
+          { id:205, name:"Leche Lala entera 1 L",      img:"resources/images/sections/cremería/lala/productos/leche_lala_1l_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null },
+        ]
+      },
+    ]
+  },
+  bebidas: {
+    label: "Jugos, Aguas y Refrescos",
+    brands: [
+      {
+        id: "coca", name: "Coca-Cola", banner: "resources/images/sections/jugos_refrescos/coca/banner/coca_banner.jpg",
+        products: [
+          { id:301, name:"Coca-Cola 600ml",  img:"resources/images/sections/jugos_refrescos/coca/productos/coca_600ml_producto.jpg", price:18,   old:null, unit:"botella",   tag:null, bgColor: "#fff0f0" },
+          { id:302, name:"Coca-Cola 3L",     img:"resources/images/sections/jugos_refrescos/coca/productos/coca_3l_producto.jpg",    price:32,      old:null, unit:"botella",   tag:null }
+        ]
+      },
+      {
+        id: "jumex", name: "Jumex", banner: "resources/images/sections/jugos_refrescos/jumex/banner/jumex_banner.jpg",
+        products: [
+          { id:303, name:"Jugo mango 500 ml",      img:"", price:18,   old:22,  unit:"botella",   tag:"oferta" },
+          { id:304, name:"Jugo guayaba 500 ml",    img:"", price:18,   old:null,unit:"botella",   tag:null },
+          { id:305, name:"Néctar durazno 1 L",     img:"", price:28,   old:null,unit:"botella",   tag:null }
+        ]
+      },
+      {
+        id: "valle", name: "Del Valle", banner: "resources/images/sections/jugos_refrescos/valle/banner/valle_banner.jpg",
+        products: [
+          { id:306, name:"Agua natural 1.5 L",     img:"", price:16,   old:null,unit:"botella",   tag:null },
+          { id:307, name:"Agua natural 600 ml",    img:"", price:10,   old:null,unit:"botella",   tag:null }
+        ]
+      },
+      {
+        id: "bonafont", name: "Bonafont", banner: "resources/images/sections/jugos_refrescos/bonafont/banner/bonafont_banner.jpg",
+        products: [
+          { id:308, name:"Agua Natural 1.5L",     img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_1_5l_producto.jpg",  price:16,   old:null,unit:"pieza",   tag:null },
+          { id:309, name:"Agua Natural 1L",       img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_1l_producto.jpg",    price:16,   old:null,unit:"pieza",   tag:null },
+          { id:310, name:"Agua Natural 600ml",    img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_600ml_producto.jpg", price:10,   old:null,unit:"botella",   tag:null }
+        ]
+      },
+      {
+        id: "peñafiel", name: "Peñafiel", banner: "resources/images/sections/jugos_refrescos/peñafiel/banner/peñafiel_banner.jpg",
+        products: [
+          { id:311, name:"Peñafiel Natural 2 L",    img:"", price:16,   old:null, unit:"pieza",   tag:null },
+          { id:312, name:"Peñafiel Natural 1 L",    img:"", price:16,   old:null, unit:"pieza",   tag:null },
+          { id:313, name:"Peñafiel Natural 600 ml", img:"", price:10,   old:null, unit:"botella", tag:null }
+        ]
+      }
+    ]
+  },
+  botanas: {
+    label: "Botanas",
+    brands: [
+      {
+        id: "sabritas", name: "Sabritas", banner: "resources/images/sections/botanas/sabritas/banner/sabritas_banner.jpg",
+        products: [
+          { id:401, name:"Papas Sabritas 45 g",    img:"", price:15,   old:null,unit:"bolsa",   tag:null },
+          { id:402, name:"Cheetos 40 g",           img:"", price:14,   old:null,unit:"bolsa",   tag:null },
+          { id:403, name:"Ruffles 45 g",           img:"", price:15,   old:18,  unit:"bolsa",   tag:"oferta" }
+        ]
+      },
+      {
+        id: "barcel", name: "Barcel", banner: "resources/images/sections/botanas/barcel/banner/barcel_banner.jpg",
+        products: [
+          { id:404, name:"Papas Barcel 45 g",    img:"", price:15,   old:null,unit:"bolsa",   tag:null },
+        ]
+      },   
+      {
+        id: "gamesa", name: "Gamesa", banner: "resources/images/sections/botanas/gamesa/banner/gamesa_banner.png",
+        products: [
+          { id:405, name:"Galletas Marias 200 g",  img:"", price:22,   old:null,unit:"paquete", tag:null },
+          { id:406, name:"Galletas Oreo 39 g",     img:"", price:16,   old:null,unit:"paquete", tag:null }
+        ]
+      }
+    ]
+
+  },
+  alcohol: {
+    label: "Cerveza y Más",
+    brands: [
+      {
+        id: "corona", name: "Corona", banner: "resources/images/sections/alcohol/corona/banner/corona_banner.jpg",
+        products: [
+          { id:501, name:"Victoria Mega",   img:"resources/images/sections/alcohol/corona/productos/victoria_mega_producto.jpg", price:48,   old:null, unit:"botella",   tag:null },
+          { id:502, name:"Victoria Latón",    img:"resources/images/sections/alcohol/corona/productos/victoria_latón_producto.jpg", price:28,   old:30,  unit:"botella",   tag:"oferta" }
+        ]
+      },
+      {
+        id: "newmix", name: "New Mix", banner: "resources/images/sections/alcohol/new_mix/banner/new_mix_banner.jpg",
+        products: [
+          { id:503, name:"New Mix Vampiro",   img:"resources/images/sections/alcohol/new_mix/productos/new_mix_vampiro_producto.jpg", price:35,   old:null, unit:"botella",   tag:null },
+          { id:504, name:"New Mix Paloma",    img:"resources/images/sections/alcohol/new_mix/productos/new_mix_paloma_producto.jpg",  price:35,   old:30,  unit:"botella",   tag:"oferta" }
+        ]
+      },
+    ]
+  }
+};
+
+/* ─── Build flat list for ticker (offers across all categories) ─── */
+const ALL_PRODUCTS = Object.values(CATALOG).flatMap(c =>
+  c.brands.flatMap(b => b.products.map(p => ({...p, cat: Object.keys(CATALOG).find(k=>CATALOG[k].brands.includes(b)), brand: b.id, brandName: b.name})))
+);
+const offerItems = ALL_PRODUCTS.filter(x => x.tag === 'oferta');
+const tickerSeg = offerItems.map(x =>
+  `<span class="ticker-item">${x.name} <span class="ticker-price">$${x.price}</span></span><span class="ticker-sep"></span>`
+).join('');
+document.getElementById('ticker').innerHTML = tickerSeg + tickerSeg;
+
+/* ─── State ──────────────────────────────────────────────────── */
+let cart = {};
+let view = { mode: 'home', cat: null, brand: null }; // modes: home | brands | products
+
+/* ─── SVG helpers ────────────────────────────────────────────── */
+const imgSVG = `<svg fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+const arrowSVG = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+const plusSVG  = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+
+/* ─── Breadcrumb ─────────────────────────────────────────────── */
+function renderBreadcrumb() {
+  const el = document.getElementById('breadcrumb');
+  if (view.mode === 'home') { el.innerHTML = ''; return; }
+  const catLabel = CATALOG[view.cat]?.label || '';
+  if (view.mode === 'brands') {
+    el.innerHTML = `
+      <span onclick="goHome()">Inicio</span>
+      <span class="sep">›</span>
+      <span class="current">${catLabel}</span>`;
+  } else {
+    const brandName = CATALOG[view.cat]?.brands.find(b => b.id === view.brand)?.name || '';
+    el.innerHTML = `
+      <span onclick="goHome()">Inicio</span>
+      <span class="sep">›</span>
+      <span onclick="goToBrands('${view.cat}')">${catLabel}</span>
+      <span class="sep">›</span>
+      <span class="current">${brandName}</span>`;
+  }
+}
+
+/* ─── Views ──────────────────────────────────────────────────── */
+function goHome() {
+  view = { mode: 'home', cat: null, brand: null };
+  document.getElementById('sec-title').textContent = 'Lo más pedido';
+  document.querySelectorAll('.filter').forEach(f => f.classList.remove('on'));
+  document.querySelector('.filter').classList.add('on');
+  renderBreadcrumb();
+  renderHome();
+}
+
+function goToBrands(catKey) {
+  view = { mode: 'brands', cat: catKey, brand: null };
+  const catData = CATALOG[catKey];
+  document.getElementById('sec-title').textContent = catData.label;
+  renderBreadcrumb();
+  renderBrands(catKey);
+}
+
+function goToProducts(catKey, brandId) {
+  view = { mode: 'products', cat: catKey, brand: brandId };
+  const brand = CATALOG[catKey].brands.find(b => b.id === brandId);
+  document.getElementById('sec-title').textContent = brand.name;
+  renderBreadcrumb();
+  renderProducts(brand.products, catKey);
+}
+
+/* ─── Render: home (show all products flat, most popular first) ── */
+function renderHome() {
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  let list = ALL_PRODUCTS;
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || CATALOG[p.cat]?.label.toLowerCase().includes(q));
+  document.getElementById('sec-count').textContent = list.length + ' productos';
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  list.forEach(p => g.appendChild(makeCard(p, p.cat)));
+}
+
+/* ─── Render: brand grid (mini-banners) ──────────────────────── */
+function renderBrands(catKey) {
+  const catData = CATALOG[catKey];
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  let brands = catData.brands;
+  if (q) brands = brands.filter(b => b.name.toLowerCase().includes(q) || b.products.some(p => p.name.toLowerCase().includes(q)));
+  document.getElementById('sec-count').textContent = brands.length + ' marcas';
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  brands.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'brand-card';
+    card.onclick = () => goToProducts(catKey, b.id);
+    const bannerHTML = b.banner
+      ? `<img class="brand-banner" src="${b.banner}" alt="${b.name}">`
+      : `<div class="brand-banner-placeholder bg-${catKey}">${imgSVG} Imagen de marca</div>`;
+    card.innerHTML = `
+      ${bannerHTML}
+      <div class="brand-foot">
+        <div>
+          <div class="brand-name">${b.name}</div>
+          <div class="brand-count">${b.products.length} producto${b.products.length !== 1 ? 's' : ''}</div>
+        </div>
+        <div class="brand-arrow">${arrowSVG}</div>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+/* ─── Render: product grid ───────────────────────────────────── */
+function renderProducts(products, catKey) {
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  let list = q ? products.filter(p => p.name.toLowerCase().includes(q)) : products;
+  document.getElementById('sec-count').textContent = list.length + ' productos';
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  list.forEach(p => g.appendChild(makeCard(p, catKey)));
+}
+
+/* ─── Category default body colors (fallback when product has no bgColor) ── */
+const CAT_COLORS = {
+  lacteos:   '#edf7ff',
+  abarrotes: '#fdf8e1',
+  cremeria:  '#fdf8e1',
+  bebidas:   '#e3f2fd',
+  botanas:   '#fdeee7',
+  panaderia: '#fff3e0',
+  verduras:  '#edf7ed',
+};
+
+/* ─── Make product card ──────────────────────────────────────── */
+function makeCard(p, catKey) {
+  const q = cart[p.id]?.qty || 0;
+  const ctrl = q === 0
+    ? `<button class="add-btn" onclick="add(${p.id})">${plusSVG}</button>`
+    : `<div class="qty-ctrl">
+        <button class="qty-btn" onclick="chg(${p.id},-1)">−</button>
+        <span class="qty-num">${q}</span>
+        <button class="qty-btn" onclick="chg(${p.id},1)">+</button>
+       </div>`;
+  const tagHTML = p.tag ? `<span class="tag tag-${p.tag}">${p.tag === 'oferta' ? 'Oferta' : 'Nuevo'}</span>` : '';
+  const imgHTML = p.img
+    ? `<img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy">`
+    : `<div class="card-img-placeholder bg-${catKey}">${imgSVG} Sin imagen</div>`;
+ 
+  // bgColor: usa el color del producto si existe, si no el color de la categoría
+  const bodyBg = p.bgColor || CAT_COLORS[catKey] || '#f9f8f4';
+ 
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `
+    <div class="card-top bg-${catKey}" style="padding:0; position:relative;">
+      ${imgHTML}
+      ${tagHTML ? `<div style="position:absolute;top:10px;left:10px">${tagHTML}</div>` : ''}
+    </div>
+    <div class="card-body" style="background:${bodyBg}; border-radius:0 0 var(--r) var(--r);">
+      <div class="card-cat">${CATALOG[catKey]?.label || ''}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-unit">por ${p.unit}</div>
+      <div class="card-foot">
+        <div class="price-wrap">
+          <span class="price">$${p.price}</span>
+          ${p.old ? `<span class="price-old">$${p.old}</span>` : ''}
+        </div>
+        ${ctrl}
+      </div>
+    </div>`;
+  return d;
+}
+
+
+/* ─── Filter chip handler ────────────────────────────────────── */
+function setFilter(el, catKey) {
+  document.querySelectorAll('.filter').forEach(f => f.classList.remove('on'));
+  el.classList.add('on');
+  if (catKey === 'todo') { goHome(); return; }
+  goToBrands(catKey);
+}
+
+/* ─── Search ─────────────────────────────────────────────────── */
+document.getElementById('q').addEventListener('input', () => {
+  if (view.mode === 'home') renderHome();
+  else if (view.mode === 'brands') renderBrands(view.cat);
+  else if (view.mode === 'products') {
+    const brand = CATALOG[view.cat].brands.find(b => b.id === view.brand);
+    renderProducts(brand.products, view.cat);
+  }
+});
+
+/* ─── Cart ───────────────────────────────────────────────────── */
+function add(id) {
+  const p = ALL_PRODUCTS.find(x => x.id === id);
+  cart[id] = { ...p, qty: 1 };
+  sync(); rerender(); showToast(`${p.name} agregado`);
+}
+function chg(id, d) {
+  if (!cart[id]) return;
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  sync(); rerender();
+}
+function del(id) { delete cart[id]; sync(); rerender(); }
+
+function rerender() {
+  if (view.mode === 'home') renderHome();
+  else if (view.mode === 'brands') renderBrands(view.cat);
+  else { const b = CATALOG[view.cat].brands.find(b => b.id === view.brand); renderProducts(b.products, view.cat); }
+}
+
+function sync() {
+  const items = Object.values(cart);
+  const cnt = items.reduce((s, x) => s + x.qty, 0);
+  const sub = items.reduce((s, x) => s + x.price * x.qty, 0);
+  let ship = 0; if (sub > 0 && sub < 50)         ship = 5;
+                else if (sub >= 50 && sub < 200) ship = 10;
+                else                             ship = 0;
+  const badge = document.getElementById('cart-count');
+  badge.textContent = cnt; badge.style.display = cnt > 0 ? 'flex' : 'none';
+  document.getElementById('cp-sub').textContent = '$' + sub.toFixed(2);
+  document.getElementById('cp-ship').textContent = sub === 0 ? '—' : ship === 0 ? 'Gratis' : '$' + ship;
+  document.getElementById('cp-total').textContent = '$' + (sub + ship).toFixed(2);
+  const foot = document.getElementById('cp-foot');
+  const el = document.getElementById('cp-items');
+  if (!items.length) {
+    foot.style.display = 'none';
+    el.innerHTML = `<div class="empty">
+      <svg fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p>Tu canasta está vacía</p></div>`;
+  } else {
+    foot.style.display = 'block';
+    el.innerHTML = items.map(i => `
+      <div class="ci">
+        <div class="ci-emoji" style="font-size:13px;color:var(--ink-3);width:44px;text-align:center;flex-shrink:0">${
+          i.img
+            ? `<img src="${i.img}" style="width:40px;height:40px;object-fit:contain;border-radius:6px">`
+            : `<div style="width:40px;height:40px;background:var(--cream-2);border-radius:6px;display:flex;align-items:center;justify-content:center">${imgSVG}</div>`
+        }</div>
+        <div style="flex:1">
+          <div class="ci-name">${i.name}</div>
+          <div class="ci-meta">${i.qty} × $${i.price} por ${i.unit}</div>
+          <div class="ci-price" style="color:var(--primary)">$${(i.price * i.qty).toFixed(2)}</div>
+        </div>
+        <span class="ci-del" onclick="del(${i.id})">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </span>
+      </div>`).join('');
+  }
+}
+
+function openCart()  { document.getElementById('scrim').classList.add('on');    document.getElementById('cart-panel').classList.add('on'); }
+function closeCart() { document.getElementById('scrim').classList.remove('on'); document.getElementById('cart-panel').classList.remove('on'); }
+document.getElementById('cart-btn').addEventListener('click', openCart);
+
+let tt;
+function showToast(msg) {
+  const el = document.getElementById('toast-el');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600);
+}
+
+/* ─── Init ───────────────────────────────────────────────────── */
+renderHome(); sync();
+</script>
+</body>
+</html>
