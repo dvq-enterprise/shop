@@ -1,204 +1,50 @@
-/* ═══════════════════════════════════════════════════════════════
-   CATÁLOGO  —  Edita este objeto para personalizar la tienda
-   ═══════════════════════════════════════════════════════════════
+/* ─── Catálogo desde Google Sheets / Excel ───────────────────── */
+const URL_HOJA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPYnOp3CrYVpiH8lNDI5vrt7Hdmw53FTm4eviDY_rJDZwwBp4KQV_EjpGBut9SqivffFenY6lfv4ad/pub?output=xlsx";
 
-   Estructura:
-   CATALOG = {
-     "id_categoria": {
-       label : "Nombre visible",
-       brands: [
-         {
-           id    : "id_marca",          // único, sin espacios
-           name  : "Nombre de marca",
-           banner: "ruta/imagen.jpg",   // imagen del mini-banner (16:7)
-                                        // → déjalo "" para mostrar placeholder
-           products: [
-             {
-               id   : 101,             // número único global
-               name : "Nombre",
-               img  : "ruta/prod.jpg", // imagen del producto → "" = placeholder
-               price: 25.50,
-               old  : 30,             // precio tachado, null si no aplica
-               unit : "pieza",
-               tag  : "oferta"        // "oferta" | "nuevo" | null
-             }
-           ]
-         }
-       ]
-     }
-   }
-   ═══════════════════════════════════════════════════════════════ */
-const CATALOG = {
-  abarrotes: {
-    label: "Abarrotes",
-    brands: [
-      {
-        id: "semigranel", name: "Semillas y A Granel", banner: "resources/images/sections/abarrotes/semillas_y_a_granel/banner/semillas_y_a_granel_banner.jpg",
-        products: [
-          { id:101, name:"Huevo ½ kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/huevo_500gr_producto.png", price:25,   old:null, unit:"bolsa",   tag:null },
-          { id:102, name:"Huevo 1 kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/huevo_1kg_producto.jpg", price:25,   old:null, unit:"bolsa",   tag:null },
-          { id:103, name:"Azúcar ½ kg",   img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/azucar_500gr_producto.jpg", price:14,   old:null, unit:"bolsa",   tag:null},
-          { id:104, name:"Azúcar 1 kg",   img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/azucar_1kg_producto.jpg", price:22,   old:null, unit:"bolsa",   tag:null},
-          { id:105, name:"Frijol ½ kg",   img:"", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
-          { id:106, name:"Frijol 1 kg",   img:"", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
-          { id:107, name:"Arroz ½ kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/arroz_500g_producto.png", price:25,   old:null, unit:"bolsa",   tag:"nuevo" },
-          { id:108, name:"Arroz 1 kg",    img:"resources/images/sections/abarrotes/semillas_y_a_granel/productos/arroz_1kg_producto.png", price:25,   old:null, unit:"bolsa",   tag:"nuevo" }
-        ]
-      },
-      {
-        id: "limpiadores", name: "Cloro, Limpiadores y Jabones", banner: "resources/images/sections/abarrotes/cloro_limpiadores_jabones/banner/cloro_limpiadores_jabones.png",
-        products: [
-          { id:107, name:"Patitos 1 L",    img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/patitos_1l_producto.jpg", price:28,   old:null,unit:"bolsa",   tag:null },
-          { id:108, name:"Fabuloso 900ml", img:"", price:28,   old:null,unit:"bolsa",   tag:null },
-          { id:109, name:"Roma ½ kg",      img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/roma_500gr_producto.jpg", price:28,   old:null,unit:"bolsa",   tag:null },
-          { id:110, name:"Roma 1 kg",      img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/roma_1kg_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
-          { id:111, name:"Ariel 1 kg",     img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/ariel_1kg_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
-          { id:112, name:"Ariel ½ kg",     img:"resources/images/sections/abarrotes/cloro_limpiadores_jabones/productos/ariel_500gr_producto.jpg", price:88,   old:95,  unit:"bolsa",   tag:"oferta" },
-        ]
-      },
-      {
-        id: "costeña", name: "La Costeña", banner: "resources/images/sections/abarrotes/costeña/banner/costeña_banner.jpg",
-        products: [
-          { id:113, name:"Frijoles Bayos ½ kg",    img:"", price:14,   old:null, unit:"bolsa",   tag:null},
-        ]
-      },
-      {
-        id: "clemente", name: "Clemente Jacques", banner: "resources/images/sections/abarrotes/clemente/banner/clemente_banner.jpg",
-        products: [
-          { id:121, name:"pendi",     img:"", price:22,   old:26,  unit:"lata",    tag:"oferta" },
-          { id:122, name:"Atún en aceite 175 g",   img:"", price:22,   old:null,unit:"lata",    tag:null },
-          { id:123, name:"Chiles jalapeños 220 g", img:"", price:18,   old:null,unit:"lata",    tag:null }
-        ]
-      },
-      {
-        id: "lamoderna", name: "La Moderna", banner: "resources/images/sections/abarrotes/moderna/banner/moderna_banner.jpg",
-        products: [
-          { id:136, name:"Sopa de codito 200 g",   img:"", price:14,   old:null,unit:"pieza",   tag:null },
-          { id:137, name:"Sopa de fideo 200 g",    img:"", price:13,   old:null,unit:"pieza",   tag:null },
-          { id:138, name:"Arroz Extra 1 kg",       img:"", price:28,   old:null,unit:"bolsa",   tag:"nuevo" }
-        ]
-      }
-    ]
-  },
-  cremeria: {
-    label: "Cremería",
-    brands: [
-      {
-        id: "alpura", name: "Alpura", banner: "resources/images/sections/cremería/alpura/banner/alpura_banner.jpg",
-        products: [
-          { id:201, name:"Leche Alpura entera 1L",  img:"resources/images/sections/cremería/alpura/productos/leche_alpura_1l_producto.jpg",    price:20,   old:22,  unit:"pieza",   tag:null },
-          { id:202, name:"Crema Alpura 450ml",      img:"resources/images/sections/cremería/alpura/productos/crema_alpura_450ml_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null },
-          { id:203, name:"Crema Alpura 200ml",      img:"resources/images/sections/cremería/alpura/productos/crema_alpura_200ml_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null }
-        ]
-      },
-      {
-        id: "lala", name: "Lala", banner: "resources/images/sections/cremería/lala/banner/lala_banner.jpg",
-        products: [
-          { id:205, name:"Leche Lala entera 1 L",      img:"resources/images/sections/cremería/lala/productos/leche_lala_1l_producto.jpg", price:20,   old:22,  unit:"pieza",   tag:null },
-        ]
-      },
-    ]
-  },
-  bebidas: {
-    label: "Jugos, Aguas y Refrescos",
-    brands: [
-      {
-        id: "coca", name: "Coca-Cola", banner: "resources/images/sections/jugos_refrescos/coca/banner/coca_banner.jpg",
-        products: [
-          { id:301, name:"Coca-Cola 600ml",  img:"resources/images/sections/jugos_refrescos/coca/productos/coca_600ml_producto.jpg", price:18,   old:null, unit:"botella",   tag:null, bgColor: "#fff0f0" },
-          { id:302, name:"Coca-Cola 3L",     img:"resources/images/sections/jugos_refrescos/coca/productos/coca_3l_producto.jpg",    price:32,      old:null, unit:"botella",   tag:null }
-        ]
-      },
-      {
-        id: "jumex", name: "Jumex", banner: "resources/images/sections/jugos_refrescos/jumex/banner/jumex_banner.jpg",
-        products: [
-          { id:303, name:"Jugo mango 500 ml",      img:"", price:18,   old:22,  unit:"botella",   tag:"oferta" },
-          { id:304, name:"Jugo guayaba 500 ml",    img:"", price:18,   old:null,unit:"botella",   tag:null },
-          { id:305, name:"Néctar durazno 1 L",     img:"", price:28,   old:null,unit:"botella",   tag:null }
-        ]
-      },
-      {
-        id: "valle", name: "Del Valle", banner: "resources/images/sections/jugos_refrescos/valle/banner/valle_banner.jpg",
-        products: [
-          { id:306, name:"Agua natural 1.5 L",     img:"", price:16,   old:null,unit:"botella",   tag:null },
-          { id:307, name:"Agua natural 600 ml",    img:"", price:10,   old:null,unit:"botella",   tag:null }
-        ]
-      },
-      {
-        id: "bonafont", name: "Bonafont", banner: "resources/images/sections/jugos_refrescos/bonafont/banner/bonafont_banner.jpg",
-        products: [
-          { id:308, name:"Agua Natural 1.5L",     img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_1_5l_producto.jpg",  price:16,   old:null,unit:"pieza",   tag:null },
-          { id:309, name:"Agua Natural 1L",       img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_1l_producto.jpg",    price:16,   old:null,unit:"pieza",   tag:null },
-          { id:310, name:"Agua Natural 600ml",    img:"resources/images/sections/jugos_refrescos/bonafont/productos/bonafont_natural_600ml_producto.jpg", price:10,   old:null,unit:"botella",   tag:null }
-        ]
-      },
-      {
-        id: "peñafiel", name: "Peñafiel", banner: "resources/images/sections/jugos_refrescos/peñafiel/banner/peñafiel_banner.jpg",
-        products: [
-          { id:311, name:"Peñafiel Natural 2 L",    img:"", price:16,   old:null, unit:"pieza",   tag:null },
-          { id:312, name:"Peñafiel Natural 1 L",    img:"", price:16,   old:null, unit:"pieza",   tag:null },
-          { id:313, name:"Peñafiel Natural 600 ml", img:"", price:10,   old:null, unit:"botella", tag:null }
-        ]
-      }
-    ]
-  },
-  botanas: {
-    label: "Botanas",
-    brands: [
-      {
-        id: "sabritas", name: "Sabritas", banner: "resources/images/sections/botanas/sabritas/banner/sabritas_banner.jpg",
-        products: [
-          { id:401, name:"Papas Sabritas 45 g",    img:"", price:15,   old:null,unit:"bolsa",   tag:null },
-          { id:402, name:"Cheetos 40 g",           img:"", price:14,   old:null,unit:"bolsa",   tag:null },
-          { id:403, name:"Ruffles 45 g",           img:"", price:15,   old:18,  unit:"bolsa",   tag:"oferta" }
-        ]
-      },
-      {
-        id: "barcel", name: "Barcel", banner: "resources/images/sections/botanas/barcel/banner/barcel_banner.jpg",
-        products: [
-          { id:404, name:"Papas Barcel 45 g",    img:"", price:15,   old:null,unit:"bolsa",   tag:null },
-        ]
-      },   
-      {
-        id: "gamesa", name: "Gamesa", banner: "resources/images/sections/botanas/gamesa/banner/gamesa_banner.png",
-        products: [
-          { id:405, name:"Galletas Marias 200 g",  img:"", price:22,   old:null,unit:"paquete", tag:null },
-          { id:406, name:"Galletas Oreo 39 g",     img:"", price:16,   old:null,unit:"paquete", tag:null }
-        ]
-      }
-    ]
+let CATALOG = {};
+let ALL_PRODUCTS = [];
 
-  },
-  alcohol: {
-    label: "Cerveza y Más",
-    brands: [
-      {
-        id: "corona", name: "Corona", banner: "resources/images/sections/alcohol/corona/banner/corona_banner.jpg",
-        products: [
-          { id:501, name:"Victoria Mega",   img:"resources/images/sections/alcohol/corona/productos/victoria_mega_producto.jpg", price:48,   old:null, unit:"botella",   tag:null },
-          { id:502, name:"Victoria Latón",    img:"resources/images/sections/alcohol/corona/productos/victoria_latón_producto.jpg", price:28,   old:30,  unit:"botella",   tag:"oferta" }
-        ]
-      },
-      {
-        id: "newmix", name: "New Mix", banner: "resources/images/sections/alcohol/new_mix/banner/new_mix_banner.jpg",
-        products: [
-          { id:503, name:"New Mix Vampiro",   img:"resources/images/sections/alcohol/new_mix/productos/new_mix_vampiro_producto.jpg", price:35,   old:null, unit:"botella",   tag:null },
-          { id:504, name:"New Mix Paloma",    img:"resources/images/sections/alcohol/new_mix/productos/new_mix_paloma_producto.jpg",  price:35,   old:30,  unit:"botella",   tag:"oferta" }
-        ]
-      },
-    ]
+async function cargarCatalogo(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("No se pudo cargar " + url);
+  const libro = XLSX.read(await res.arrayBuffer());
+  const leer = hoja => XLSX.utils.sheet_to_json(libro.Sheets[hoja], { defval: null });
+
+  const catalogo = {};
+  const marcas = {};
+  let siguienteId = 1; // id interno único, aunque en la hoja se repitan
+  for (const m of leer("Marcas")) {
+    catalogo[m.seccion_id] ??= { label: m.seccion, brands: [] };
+    const marca = { id: m.marca_id, name: m.marca, banner: m.banner, products: [] };
+    catalogo[m.seccion_id].brands.push(marca);
+    marcas[m.marca_id] = marca;
   }
-};
+
+  for (const p of leer("Productos")) {
+    if (!p.nombre) continue;
+    const marca = marcas[p.marca_id];
+    if (!marca) { console.warn("Marca desconocida:", p.nombre, p.marca_id); continue; }
+    const producto = {
+      id: siguienteId++, name: p.nombre, img: p.imagen ?? "",
+      price: Number(p.precio) || 0, old: p.precio_anterior, unit: p.unidad, tag: p.etiqueta
+    };
+    if (p.bgColor) producto.bgColor = p.bgColor;
+    marca.products.push(producto);
+  }
+  return catalogo;
+}
 
 /* ─── Build flat list for ticker (offers across all categories) ─── */
-const ALL_PRODUCTS = Object.values(CATALOG).flatMap(c =>
-  c.brands.flatMap(b => b.products.map(p => ({...p, cat: Object.keys(CATALOG).find(k=>CATALOG[k].brands.includes(b)), brand: b.id, brandName: b.name})))
-);
-const offerItems = ALL_PRODUCTS.filter(x => x.tag === 'oferta');
-const tickerSeg = offerItems.map(x =>
-  `<span class="ticker-item">${x.name} <span class="ticker-price">$${x.price}</span></span><span class="ticker-sep"></span>`
-).join('');
-document.getElementById('ticker').innerHTML = tickerSeg + tickerSeg;
+function prepararCatalogo() {
+  ALL_PRODUCTS = Object.values(CATALOG).flatMap(c =>
+    c.brands.flatMap(b => b.products.map(p => ({...p, cat: Object.keys(CATALOG).find(k=>CATALOG[k].brands.includes(b)), brand: b.id, brandName: b.name})))
+  );
+  const offerItems = ALL_PRODUCTS.filter(x => x.tag === 'oferta');
+  const tickerSeg = offerItems.map(x =>
+    `<span class="ticker-item">${x.name} <span class="ticker-price">$${x.price}</span></span><span class="ticker-sep"></span>`
+  ).join('');
+  document.getElementById('ticker').innerHTML = tickerSeg + tickerSeg;
+}
 
 /* ─── State ──────────────────────────────────────────────────── */
 let cart = {};
@@ -400,8 +246,8 @@ function sync() {
   const items = Object.values(cart);
   const cnt = items.reduce((s, x) => s + x.qty, 0);
   const sub = items.reduce((s, x) => s + x.price * x.qty, 0);
-  let ship = 0; if (sub > 0 && sub < 50)         ship = 5;
-                else if (sub >= 50 && sub < 200) ship = 10;
+  let ship = 0; if (sub > 0 && sub < 50)         ship = 10;
+                else if (sub >= 50 && sub < 199) ship = 10;
                 else                             ship = 0;
   const badge = document.getElementById('cart-count');
   badge.textContent = cnt; badge.style.display = cnt > 0 ? 'flex' : 'none';
@@ -471,8 +317,6 @@ function sendToWhatsApp() {
 // Asocia el evento al botón
 document.querySelector('.btn-checkout').addEventListener('click', sendToWhatsApp);
 
-
-
 let tt;
 function showToast(msg) {
   const el = document.getElementById('toast-el');
@@ -481,4 +325,13 @@ function showToast(msg) {
 }
 
 /* ─── Init ───────────────────────────────────────────────────── */
-renderHome(); sync();
+sync();
+document.getElementById('sec-count').textContent = 'Cargando productos…';
+cargarCatalogo(URL_HOJA).then(datos => {
+  CATALOG = datos;
+  prepararCatalogo();
+  rerender();
+}).catch(err => {
+  console.error(err);
+  document.getElementById('sec-count').textContent = 'No se pudo cargar el catálogo';
+});
